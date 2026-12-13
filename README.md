@@ -1,48 +1,80 @@
 # Cloud SRE Incident Platform
 
-A cloud-native Incident Management Platform built using Spring Boot and designed for SRE, DevOps, Platform Engineering, and Multi-Cloud Operations use cases.
+A Full-Stack Incident Management Platform built using Spring Boot and React to simulate real-world SRE, Platform Engineering, DevOps, and Cloud Operations workflows.
 
-This project simulates real-world incident management scenarios commonly encountered in enterprise environments such as AWS EKS, GCP GKE, Kubernetes clusters, and distributed cloud platforms.
+The platform allows operations teams to create, track, update, and manage production incidents commonly found in enterprise Kubernetes and cloud environments.
 
 ---
 
-## Project Objective
+## Project Overview
 
-Organizations running production workloads often face incidents such as:
+Modern organizations running workloads on Kubernetes, AWS, GCP, and cloud-native platforms frequently encounter incidents such as:
 
 - High CPU Utilization
-- Memory Exhaustion
-- Application Latency
-- Pod Crashes
+- High Memory Usage
 - Node Failures
-- Database Connectivity Issues
+- Pod Crashes
 - Service Availability Issues
+- Database Connectivity Problems
+- Application Performance Degradation
 
-This platform helps operations teams:
+This project provides a centralized Incident Management Platform to track and manage such operational incidents.
 
-- Create incidents
-- Track incident status
-- Update incident ownership
-- Manage incident lifecycle
-- Query incidents
-- Resolve incidents
+---
+
+## Architecture
+
+```text
+React Frontend
+      |
+      v
+Axios REST Calls
+      |
+      v
+Spring Boot REST APIs
+      |
+      v
+Spring Data JPA
+      |
+      v
+H2 Database
+
+(Upcoming)
+
+MySQL
+Docker
+Docker Compose
+Kubernetes
+Prometheus
+Grafana
+Datadog
+Trivy
+CodeQL
+```
 
 ---
 
 ## Technology Stack
 
+### Frontend
+
+- React
+- Axios
+- JavaScript
+- HTML5
+- CSS
+
 ### Backend
 
 - Java 21
-- Spring Boot 3
+- Spring Boot
 - Spring Web
 - Spring Data JPA
 - Hibernate
 
 ### Database
 
-- H2 Database (Day 1)
-- MySQL (Planned)
+- H2 Database
 
 ### Build Tool
 
@@ -58,33 +90,39 @@ This platform helps operations teams:
 
 ---
 
-## Project Structure
+## Features Implemented
 
-```text
-src/main/java/com/sethu/incident_platform
+### Incident Management
 
-ÃÄÄ controller
-³     ÀÄÄ IncidentController.java
-³
-ÃÄÄ entity
-³     ÀÄÄ Incident.java
-³
-ÃÄÄ repository
-³     ÀÄÄ IncidentRepository.java
-³
-ÃÄÄ service
-³     ÀÄÄ IncidentService.java
-³
-ÀÄÄ IncidentPlatformApplication.java
+- Create Incident
+- View All Incidents
+- View Incident by ID
+- Update Incident
+- Delete Incident
+
+### Dashboard
+
+- Incident Creation Form
+- Incident Listing Table
+- Auto Refresh After Creation
+
+### Backend APIs
+
+```http
+POST   /api/incidents
+
+GET    /api/incidents
+
+GET    /api/incidents/{id}
+
+PUT    /api/incidents/{id}
+
+DELETE /api/incidents/{id}
 ```
 
 ---
 
 ## Incident Data Model
-
-```java
-Incident
-```
 
 | Field | Type |
 |---------|---------|
@@ -98,15 +136,7 @@ Incident
 
 ---
 
-## Supported API Operations
-
-### Create Incident
-
-```http
-POST /api/incidents
-```
-
-Sample Request
+## Sample Incident
 
 ```json
 {
@@ -114,176 +144,121 @@ Sample Request
   "description": "CPU utilization crossed 95 percent",
   "severity": "CRITICAL",
   "status": "OPEN",
-  "assignedTo": "Rajan"
+  "assignedTo": "Sethu"
 }
 ```
 
 ---
 
-### Get All Incidents
+## Screenshots
 
-```http
-GET /api/incidents
-```
+### Incident Creation Screen
 
----
+![Incident Creation](screenshots/04-incident-create.png)
 
-### Get Incident By ID
+### Incident Dashboard
 
-```http
-GET /api/incidents/{id}
-```
+![Incident Dashboard](screenshots/05-api-response.png)
 
-Example:
+### Incident API Response
 
-```http
-GET /api/incidents/1
-```
+![API Response](screenshots/06-incident-dashboard.png)
+![API Response](screenshots/02-printing-updated-incident.png)
+![API Response](screenshots/01-get-all-incidents.png)
+### Postman Testing (deleting an incident)
 
----
+![Postman Test](screenshots/03-deleting-one-incident-postman-testing.png)
 
-### Update Incident
 
-```http
-PUT /api/incidents/{id}
-```
-
-Example:
-
-```json
-{
-  "title": "High Memory on EKS Node",
-  "description": "Memory utilization crossed 95 percent",
-  "severity": "CRITICAL",
-  "status": "IN_PROGRESS",
-  "assignedTo": "Rajan"
-}
-```
 
 ---
 
-### Delete Incident
-
-```http
-DELETE /api/incidents/{id}
-```
-
-Example:
-
-```http
-DELETE /api/incidents/1
-```
-
----
-
-## Sample Incident Scenarios
-
-### Critical Memory Usage
+## Project Structure
 
 ```text
-Title:
-High Memory on EKS Node
+cloud-sre-incident-platform
 
-Severity:
-CRITICAL
-
-Status:
-OPEN
-
-Assigned To:
-Rajan
-```
-
-### High Latency
-
-```text
-Title:
-High Latency on EKS Node
-
-Severity:
-NON-CRITICAL
-
-Status:
-RESOLVED
-
-Assigned To:
-Murugan
-```
-
-### Node Failure
-
-```text
-Title:
-EKS Node Unavailable
-
-Severity:
-CRISIS
-
-Status:
-PENDING
-
-Assigned To:
-Ravi
++-- backend
+¦   +-- incident-platform
+¦       +-- src
+¦       +-- pom.xml
+¦       +-- ...
+¦
++-- frontend
+¦
++-- screenshots
+¦
++-- README.md
 ```
 
 ---
 
-## Day 1 Progress
+## Completed Milestones
 
-- [x] Spring Boot Project Setup
-- [x] Maven Build
-- [x] H2 Database Integration
-- [x] Hibernate / JPA Configuration
-- [x] Incident Entity
-- [x] Repository Layer
-- [x] Service Layer
-- [x] REST Controller
-- [x] Create API
-- [x] Get All API
-- [x] Get By ID API
-- [x] Update API
-- [x] Delete API
-- [x] Postman Testing
+### Day 1
+
+- Spring Boot Project Setup
+- Maven Configuration
+- H2 Database Integration
+- Spring Data JPA
+- Hibernate Configuration
+- CRUD REST APIs
+- Postman Testing
+
+### Day 2
+
+- React Application Setup
+- Axios Integration
+- Create Incident Form
+- Incident Dashboard
+- Display Incident List
+- Frontend and Backend Integration
 
 ---
 
 ## Upcoming Enhancements
 
-### Day 2
-
-- React Frontend
-- Axios Integration
-- Incident Dashboard
-
 ### Day 3
 
-- Docker
-- Containerization
+- MySQL Integration
+- Persistent Data Storage
 
 ### Day 4
 
-- Kubernetes Deployment
-- Service
-- ConfigMap
-- Secret
+- Dockerize Spring Boot Backend
+- Dockerize React Frontend
 
 ### Day 5
 
-- Prometheus
-- Grafana
+- Docker Compose
+- Multi-Container Deployment
 
 ### Day 6
 
-- Trivy
-- CodeQL
-- GitHub Actions
+- Prometheus Monitoring
+- Grafana Dashboards
 
 ### Day 7
 
-- Multi-Cloud Architecture
-- AWS + GCP Design
-- Go Health Exporter
 - Datadog Integration
+- Trivy Security Scanning
+- CodeQL Analysis
+- Multi-Cloud Architecture Design
+
+---
+
+## Learning Outcomes
+
+This project demonstrates practical experience with:
+
+- Full Stack Development
+- REST APIs
+- React Integration
+- Spring Boot Development
+- JPA/Hibernate
+- Incident Management Workflows
+- SRE Concepts
+- Platform Engineering Foundations
 
 ---
 
@@ -291,4 +266,4 @@ Ravi
 
 Sethu
 
-Cloud | SRE | DevOps | Platform Engineering | Kubernetes | AWS
+Cloud | SRE | DevOps | Platform Engineering | Kubernetes | AWS | Terraform | Observability
