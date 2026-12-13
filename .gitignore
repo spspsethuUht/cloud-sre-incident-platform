@@ -46,11 +46,14 @@ build/
 ### VS Code ###
 .vscode/
 
-# N*de
-*ode_modules/
+# Maven
+target/
+
+# Node
+node_modules/
 
 # Logs
 *.log
 
-#*Zip Files
+# Zip
 *.zip
