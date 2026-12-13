@@ -45,3 +45,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# N*de
+*ode_modules/
+
+# Logs
+*.log
+
+#*Zip Files
+*.zip
