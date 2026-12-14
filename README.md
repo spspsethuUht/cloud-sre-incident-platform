@@ -37,7 +37,7 @@ Spring Boot REST APIs
 Spring Data JPA
       |
       v
-H2 Database
+MySQL 8.0 Database (Docker Container: mysql-incidentdb)
 
 (Upcoming)
 
@@ -169,7 +169,8 @@ DELETE /api/incidents/{id}
 
 ![Postman Test](screenshots/03-deleting-one-incident-postman-testing.png)
 
-
+### Connecting to MySQL DB running in Docker Container
+![Incident Dashboard](screenshots/07-MySQL-Running-in-Docker-container.png)
 
 ---
 
@@ -216,13 +217,14 @@ cloud-sre-incident-platform
 
 ---
 
-## Upcoming Enhancements
-
 ### Day 3
 
-- MySQL Integration
-- Persistent Data Storage
+- Provisioned MySQL 8.0 Docker container (`mysql-incidentdb`) with database `incidentdb`
+- Configured Spring Boot (`application.properties`) to connect to MySQL instead of H2
+- Verified end-to-end persistence by creating incidents in the React UI and confirming rows in MySQL across restarts
 
+---
+## Upcoming Enhancements
 ### Day 4
 
 - Dockerize Spring Boot Backend
