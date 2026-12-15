@@ -180,15 +180,15 @@ DELETE /api/incidents/{id}
 cloud-sre-incident-platform
 
 +-- backend
-¦   +-- incident-platform
-¦       +-- src
-¦       +-- pom.xml
-¦       +-- ...
-¦
+Â¦   +-- incident-platform
+Â¦       +-- src
+Â¦       +-- pom.xml
+Â¦       +-- ...
+Â¦
 +-- frontend
-¦
+Â¦
 +-- screenshots
-¦
+Â¦
 +-- README.md
 ```
 
@@ -229,6 +229,11 @@ cloud-sre-incident-platform
 
 - Dockerize Spring Boot Backend
 - Dockerize React Frontend
+
+Dockerized Spring Boot backend using OpenJDK 21 container.
+Dockerized React frontend using Node.js 20 container.
+Configured Docker networking for container-to-container communication.
+Successfully deployed frontend, backend, and MySQL as separate Docker containers.
 
 ### Day 5
 
