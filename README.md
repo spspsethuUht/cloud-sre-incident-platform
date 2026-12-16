@@ -237,8 +237,23 @@ Successfully deployed frontend, backend, and MySQL as separate Docker containers
 
 ### Day 5
 
-- Docker Compose
-- Multi-Container Deployment
+Day 5 – Docker Compose
+
+Implemented multi-container deployment using Docker Compose.
+
+Services:
+- React Frontend
+- Spring Boot Backend
+- MySQL Database
+
+Features:
+- Automatic network creation
+- Service discovery
+- Persistent database integration
+- One-command deployment using Docker Compose
+
+Command:
+docker compose up -d
 
 ### Day 6
 
