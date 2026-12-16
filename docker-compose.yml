@@ -1,0 +1,26 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-incidentdb
+    environment:
+      MYSQL_ROOT_PASSWORD: Root@123
+      MYSQL_DATABASE: incidentdb
+    ports:
+      - "3306:3306"
+
+  backend:
+    image: incident-backend
+    container_name: incident-backend
+    depends_on:
+      - mysql
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: incident-frontend
+    container_name: incident-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
