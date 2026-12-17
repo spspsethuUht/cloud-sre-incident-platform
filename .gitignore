@@ -57,3 +57,11 @@ node_modules/
 
 # Zip
 *.zip
+
+# Grafana Cloud credentials
+.env
+.env.*
+!.env.example
+
+# Downloaded OpenTelemetry agents
+backend/incident-platform/telemetry/*.jar

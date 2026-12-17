@@ -1,5 +1,4 @@
 services:
-
   mysql:
     image: mysql:8.0
     container_name: mysql-incidentdb
@@ -7,20 +6,32 @@ services:
       MYSQL_ROOT_PASSWORD: Root@123
       MYSQL_DATABASE: incidentdb
     ports:
-      - "3306:3306"
-
+    - "3306:3306"
   backend:
+    build:
+      context: ./backend/incident-platform
     image: incident-backend
     container_name: incident-backend
     depends_on:
-      - mysql
+    - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/incidentdb
+      OTEL_SERVICE_NAME: incident-backend
+      OTEL_RESOURCE_ATTRIBUTES: service.namespace=cloud-sre-incident-platform,deployment.environment=development
+      OTEL_EXPORTER_OTLP_ENDPOINT: https://otlp-gateway-prod-ap-south-1.grafana.net/otlp
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:?Missing_Grafana_OTLP_headers}
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp 
+      GRAFANA_OTEL_APPLICATION_OBSERVABILITY_METRICS: 'true'
     ports:
-      - "8080:8080"
-
+    - "8080:8080"
+    restart: unless-stopped
   frontend:
     image: incident-frontend
     container_name: incident-frontend
     depends_on:
-      - backend
+    - backend
     ports:
-      - "5173:5173"
+    - "5173:5173"
